@@ -40,10 +40,14 @@ OS_simulator/
 ├── AGENTS.md                  # Regras de governança, restrições e contratos para agentes
 ├── PLAN.md                    # Roadmap detalhado de execução e controle das 5 fases
 ├── README.md                  # Este documento (visão geral, instalação e manual)
-├── .gitignore                 # Filtros de arquivos transientes do Python e ambiente
+├── launcher.py                # Entrypoint standalone (CLI e executável Windows)
+├── build.ps1                  # Automação de build Windows (.exe) via PyInstaller
+├── requirements.txt           # Dependência externa autorizada (cryptography>=42.0.0)
+├── .gitignore                 # Filtros de arquivos transientes, build/, dist/ e *.spec
 │
 ├── docs/                      # Especificações formais de engenharia
 │   ├── ARCHITECTURE.md        # Arquitetura detalhada, camadas e diagramas Mermaid
+│   ├── BUILD_WINDOWS.md       # Guia de build e execução standalone no Windows 11
 │   ├── DATA_STRUCTURES.md     # Catálogo tipado de classes e entidades da simulação
 │   ├── ALGORITHMS.md          # Contratos matemáticos e lógicos dos algoritmos
 │   └── CLI_AND_OUTPUTS.md     # Dicionário da CLI e padrões visuais oficiais
@@ -120,6 +124,19 @@ Kernel inicializado com sucesso. Digite 'help' para comandos.
 [root@ubuntu-simulator:/]# 
 ```
 
+### 6.3. Executável Standalone para Windows (Sem Python)
+Para executar o simulador em máquinas Windows sem Python ou dependências pré-instaladas, utilize o executável standalone gerado via PyInstaller:
+
+```powershell
+# Gerar o executável standalone em dist\os_simulator.exe
+.\build.ps1
+
+# Executar diretamente o binário gerado (sem depender de Python)
+.\dist\os_simulator.exe
+```
+
+Consulte [docs/BUILD_WINDOWS.md](docs/BUILD_WINDOWS.md) para parâmetros de build (`-SkipDependencyInstall`, `-OutputDir`), política de não versionamento (`dist/`, `build/`, `*.spec`) e roteiro rápido de validação dos 5 subsistemas.
+
 ---
 
 ## 7. COMANDOS DISPONÍVEIS NA CLI SIMULADA (SINTAXE OFICIAL)
@@ -195,11 +212,12 @@ Kernel inicializado com sucesso. Digite 'help' para comandos.
 A validação de conformidade de cada subsistema utiliza testes automatizados orientados pelos cenários determinísticos formais definidos em `tests/GROUND_TRUTH.md`:
 
 ```powershell
-# Execução completa dos testes automatizados (Etapas 1 a 5 — 274 testes via unittest)
+# Execução completa dos testes automatizados (292 testes: Etapas 1 a 5 + empacotamento Windows)
 python -m unittest discover -s tests -p "test_*.py"
 
-# Execução com saída detalhada ou foco na Etapa 5
+# Execução com saída detalhada ou foco na Etapa 5 / Executável Windows
 python -m unittest discover -s tests -p "test_*.py" -v
+python -m unittest tests/test_windows_executable.py -v
 python -m unittest tests/test_process_state_machine.py tests/test_process_scheduler.py tests/test_process_syscalls_io.py tests/test_process_concurrency_mutex.py tests/test_process_metrics_timeline.py tests/test_process_memory_integration.py tests/test_cli_process_commands.py -v
 ```
 
@@ -227,10 +245,11 @@ O projeto entrega cinco demonstrações práticas estruturadas correspondentes �
 ## 10. DOCUMENTAÇÃO TÉCNICA DE REFERÊNCIA
 
 Para detalhes exatos de arquitetura, algoritmos e estruturas de dados, consulte a documentação oficial:
-- [Governança e Regras para Agentes (AGENTS.md)](file:///c:/Users/Eduardo/OS%20simulator/AGENTS.md)
-- [Roadmap de Execução (PLAN.md)](file:///c:/Users/Eduardo/OS%20simulator/PLAN.md)
-- [Arquitetura e Fluxos de Integração (docs/ARCHITECTURE.md)](file:///c:/Users/Eduardo/OS%20simulator/docs/ARCHITECTURE.md)
-- [Catálogo de Estruturas de Dados (docs/DATA_STRUCTURES.md)](file:///c:/Users/Eduardo/OS%20simulator/docs/DATA_STRUCTURES.md)
-- [Contratos Algorítmicos e Fórmulas (docs/ALGORITHMS.md)](file:///c:/Users/Eduardo/OS%20simulator/docs/ALGORITHMS.md)
-- [Dicionário da CLI e Saídas Oficiais (docs/CLI_AND_OUTPUTS.md)](file:///c:/Users/Eduardo/OS%20simulator/docs/CLI_AND_OUTPUTS.md)
-- [Ground Truth e Casos de Teste (tests/GROUND_TRUTH.md)](file:///c:/Users/Eduardo/OS%20simulator/tests/GROUND_TRUTH.md)
+- [Governança e Regras para Agentes (AGENTS.md)](AGENTS.md)
+- [Roadmap de Execução (PLAN.md)](PLAN.md)
+- [Guia de Build e Execução Standalone no Windows (docs/BUILD_WINDOWS.md)](docs/BUILD_WINDOWS.md)
+- [Arquitetura e Fluxos de Integração (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)
+- [Catálogo de Estruturas de Dados (docs/DATA_STRUCTURES.md)](docs/DATA_STRUCTURES.md)
+- [Contratos Algorítmicos e Fórmulas (docs/ALGORITHMS.md)](docs/ALGORITHMS.md)
+- [Dicionário da CLI e Saídas Oficiais (docs/CLI_AND_OUTPUTS.md)](docs/CLI_AND_OUTPUTS.md)
+- [Ground Truth e Casos de Teste (tests/GROUND_TRUTH.md)](tests/GROUND_TRUTH.md)
