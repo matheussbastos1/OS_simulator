@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OS Simulator — Terminal Web (Ubuntu Linux Simulado)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-close"></span>
+          <span class="dot dot-min"></span>
+          <span class="dot dot-max"></span>
+        </div>
+        <div class="brand">
+          <span class="brand-title">OS Simulator</span>
+          <span class="brand-subtitle">Ubuntu Linux Simulado via WebAssembly</span>
+        </div>
+        <span id="runtime-badge" class="status-pill status-loading">Carregando Python...</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="telemetry-group" aria-label="Estado do kernel">
+          <span class="telemetry-chip">Usuário: <strong id="badge-user">root</strong></span>
+          <span class="telemetry-chip">CWD: <strong id="badge-cwd">/</strong></span>
+          <span class="telemetry-chip">Clock: <strong id="badge-tick">0 ms</strong></span>
+        </div>
+        <div class="action-group">
+          <button type="button" id="btn-help" class="btn btn-secondary" disabled>Ajuda</button>
+          <button type="button" id="btn-clear" class="btn btn-secondary" disabled>Limpar</button>
+          <button type="button" id="btn-reset" class="btn btn-accent" disabled>Reiniciar Kernel</button>
+          <button type="button" id="btn-toggle-sidebar" class="btn btn-secondary btn-mobile-only" aria-expanded="false">Etapas</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="terminal-pane" id="terminal-pane" aria-label="Terminal Interativo">
+        <div id="boot-overlay" class="boot-overlay" role="status" aria-live="polite">
+          <div class="boot-card">
+            <div class="boot-spinner" aria-hidden="true"></div>
+            <h1 class="boot-heading">Inicializando OS Simulator no Navegador</h1>
+            <p id="boot-message" class="boot-message">Preparando ambiente Pyodide (WebAssembly)...</p>
+            <div class="progress-track" aria-hidden="true">
+              <div id="boot-progress" class="progress-fill" style="width: 10%;"></div>
+            </div>
+            <p class="boot-hint">O primeiro carregamento baixa o runtime Python e a biblioteca <code>cryptography</code> (AES-256-GCM).</p>
+          </div>
+        </div>
+
+        <div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div>
+
+        <form id="prompt-form" class="prompt-bar" autocomplete="off">
+          <label id="prompt-label" for="cmd-input" class="prompt-label">[root@ubuntu-simulator:/]# </label>
+          <input
+            id="cmd-input"
+            class="cmd-input"
+            type="text"
+            placeholder="Digite um comando (ex.: help, tree, raid_status, mutex_demo)..."
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            disabled
+          />
+          <span id="busy-indicator" class="busy-indicator" hidden>Executando...</span>
+        </form>
+      </section>
+
+      <aside id="stages-panel" class="stages-panel" aria-label="Roteiro Rápido das 5 Etapas">
+        <div class="sidebar-header">
+          <div>
+            <h2>Roteiro Rápido — 5 Etapas</h2>
+            <p>Clique em um comando para executar ou rode a demonstração completa da etapa.</p>
+          </div>
+          <button type="button" id="btn-close-sidebar" class="btn btn-secondary btn-mobile-only">Fechar</button>
+        </div>
+
+        <div id="stages-list" class="stages-list"></div>
+
+        <footer class="sidebar-footer">
+          <p>Execução 100% em memória no navegador via <strong>Pyodide (WebAssembly)</strong>, sem servidor externo.</p>
+          <a href="https://github.com/matheussbastos1/OS_simulator" target="_blank" rel="noopener noreferrer">
+            Código-fonte no GitHub ↗
+          </a>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

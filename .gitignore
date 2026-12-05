@@ -64,3 +64,4 @@ venv.bak/
 
 # OS simulator temporary/transient files
 *.tmp
+_site/
